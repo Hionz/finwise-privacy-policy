@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Privacy Policy for FinWise, an offline personal finance management application.">
+    <meta name="theme-color" content="#166534">
+    <title>Privacy Policy - FinWise</title>
+
+    <style>
+        :root {
+            --primary: #166534;
+            --primary-light: #dcfce7;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 42px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.9;
+        }
+
+        .container {
+            width: min(900px, 92%);
+            margin: 30px auto;
+        }
+
+        .language-switch {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .language-switch button {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            padding: 10px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .language-switch button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .policy {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .policy h2 {
+            color: var(--primary);
+            font-size: 21px;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        .policy h2:first-child {
+            margin-top: 0;
+        }
+
+        .policy p {
+            margin: 10px 0;
+        }
+
+        .policy ul {
+            padding-left: 22px;
+        }
+
+        .policy li {
+            margin-bottom: 7px;
+        }
+
+        .notice {
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            padding: 14px 16px;
+            border-radius: 5px;
+            margin: 18px 0;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 25px 15px 35px;
+            font-size: 13px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 32px 15px;
+            }
+
+            header h1 {
+                font-size: 27px;
+            }
+
+            .policy {
+                padding: 21px 18px;
+            }
+
+            .policy h2 {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>FinWise</h1>
+    <p id="header-subtitle">Kebijakan Privasi</p>
+</header>
+
+<main class="container">
+
+    <div class="language-switch">
+        <button id="id-button" class="active"
+            onclick="setLanguage('id')">Bahasa Indonesia</button>
+        <button id="en-button"
+            onclick="setLanguage('en')">English</button>
+    </div>
+
+    <!-- INDONESIAN VERSION -->
+    <article id="policy-id" class="policy">
+
+        <p><strong>Tanggal Berlaku:</strong> 29 Desember 2026</p>
+        <p><strong>Terakhir Diperbarui:</strong> 29 Desember 2026</p>
+
+        <h2>1. Pendahuluan</h2>
+        <p>
+            Selamat datang di FinWise. FinWise adalah aplikasi pengelolaan
+            keuangan pribadi yang dirancang untuk membantu pengguna
+            mencatat transaksi, mengelola anggaran, memantau tabungan,
+            dan memahami kondisi keuangan pribadi.
+        </p>
+        <p>
+            Kebijakan Privasi ini menjelaskan bagaimana data ditangani
+            ketika Anda menggunakan aplikasi FinWise. Kami berkomitmen
+            untuk menjaga privasi pengguna dan menerapkan pendekatan
+            penyimpanan data secara lokal pada perangkat.
+        </p>
+
+        <h2>2. Informasi yang Dikelola Aplikasi</h2>
+        <p>
+            FinWise dapat menyimpan dan mengelola informasi yang Anda
+            masukkan secara langsung ke dalam aplikasi, termasuk:
+        </p>
+        <ul>
+            <li>Data transaksi pemasukan dan pengeluaran.</li>
+            <li>Informasi akun atau rekening keuangan.</li>
+            <li>Data anggaran dan kategori pengeluaran.</li>
+            <li>Informasi tabungan dan tujuan keuangan.</li>
+            <li>Data utang dan piutang.</li>
+            <li>Informasi langganan dan pembayaran berulang.</li>
+            <li>Informasi aset yang dimiliki.</li>
+            <li>Data yang digunakan untuk laporan dan analisis keuangan.</li>
+        </ul>
+        <p>
+            Informasi tersebut digunakan untuk menyediakan fungsi
+            pengelolaan keuangan di dalam aplikasi.
+        </p>
+
+        <h2>3. Penyimpanan dan Penggunaan Data</h2>
+        <p>
+            FinWise menggunakan database lokal Room/SQLite untuk
+            menyimpan data aplikasi pada perangkat Anda.
+        </p>
+        <ul>
+            <li>Data keuangan disimpan secara lokal pada perangkat.</li>
+            <li>Fitur utama aplikasi tidak memerlukan koneksi ke server eksternal.</li>
+            <li>FinWise tidak menyediakan sinkronisasi akun atau penyimpanan cloud untuk fitur utama.</li>
+            <li>Widget aplikasi membaca data secara lokal dari perangkat.</li>
+        </ul>
+        <div class="notice">
+            <strong>Privasi Lokal:</strong>
+            Data keuangan yang Anda masukkan tidak dikirimkan oleh
+            FinWise ke server milik pengembang untuk menjalankan
+            fitur utama aplikasi.
+        </div>
+
+        <h2>4. Pengumpulan dan Pembagian Data</h2>
+        <p>
+            Berdasarkan implementasi aplikasi saat ini, FinWise tidak
+            menggunakan SDK analitik maupun SDK periklanan.
+        </p>
+        <p>
+            Pengembang tidak mengumpulkan atau mengirimkan data keuangan
+            pengguna ke server pribadi untuk tujuan analitik, pemasaran,
+            atau periklanan.
+        </p>
+        <p>
+            FinWise tidak menjual, menyewakan, atau membagikan data
+            keuangan pengguna kepada pihak ketiga untuk tujuan pemasaran.
+        </p>
+        <p>
+            Namun, sistem operasi Android, Google Play, layanan perangkat,
+            atau aplikasi pihak ketiga yang Anda gunakan dapat memiliki
+            kebijakan pengumpulan dan pemrosesan data masing-masing.
+            Aktivitas tersebut berada di luar kendali langsung FinWise.
+        </p>
+
+        <h2>5. Backup, Restore, dan Ekspor Data</h2>
+        <p>
+            FinWise menyediakan fitur backup, restore, dan ekspor data
+            untuk membantu pengguna mengelola serta memindahkan data.
+        </p>
+        <ul>
+            <li>Backup dibuat dalam bentuk file lokal.</li>
+            <li>File backup dikelola oleh pengguna.</li>
+            <li>FinWise tidak mengunggah file backup secara otomatis ke server cloud milik pengembang.</li>
+            <li>Pengguna bertanggung jawab atas lokasi penyimpanan dan pemindahan file backup.</li>
+            <li>File ekspor dapat disimpan atau dibagikan melalui metode yang dipilih pengguna.</li>
+        </ul>
+        <p>
+            File backup dan ekspor dapat berisi informasi keuangan pribadi.
+            Pastikan file tersebut disimpan di lokasi yang aman dan tidak
+            dibagikan kepada pihak yang tidak berwenang.
+        </p>
+        <p>
+            File backup atau ekspor yang disimpan di luar penyimpanan
+            internal aplikasi tidak otomatis terhapus ketika aplikasi
+            dihapus atau data aplikasi dibersihkan.
+        </p>
+
+        <h2>6. Keamanan Data</h2>
+        <p>
+            FinWise menggunakan penyimpanan lokal Room/SQLite untuk
+            mengelola data aplikasi. Pendekatan ini membantu membatasi
+            pemrosesan data keuangan melalui server eksternal.
+        </p>
+        <p>
+            Meskipun demikian, tidak ada metode penyimpanan atau
+            transmisi data yang dapat dijamin sepenuhnya aman.
+            Keamanan data juga bergantung pada:
+        </p>
+        <ul>
+            <li>Keamanan perangkat yang Anda gunakan.</li>
+            <li>Penggunaan kunci layar atau autentikasi perangkat.</li>
+            <li>Keamanan file backup dan ekspor.</li>
+            <li>Akses yang diberikan kepada aplikasi lain.</li>
+            <li>Kebiasaan pengguna dalam menjaga perangkat dan data pribadi.</li>
+        </ul>
+        <p>
+            Pengguna disarankan untuk menjaga keamanan perangkat dan
+            tidak membagikan file yang berisi informasi keuangan
+            kepada pihak yang tidak dipercaya.
+        </p>
+
+        <h2>7. Retensi dan Penghapusan Data</h2>
+        <p>
+            Data aplikasi disimpan secara lokal pada perangkat selama
+            data tersebut masih tersedia dan belum dihapus oleh pengguna
+            atau sistem perangkat.
+        </p>
+        <p>
+            Anda dapat menghapus data melalui fitur pengelolaan yang
+            tersedia di aplikasi, apabila tersedia, atau melalui
+            pengaturan aplikasi pada perangkat Android.
+        </p>
+        <p>
+            Menghapus data aplikasi atau menghapus instalasi FinWise
+            dapat menghapus data yang tersimpan dalam penyimpanan
+            internal aplikasi. Hasilnya dapat bergantung pada mekanisme
+            penyimpanan dan pengaturan pencadangan perangkat Android.
+        </p>
+        <p>
+            File backup dan ekspor yang sebelumnya disimpan di lokasi
+            eksternal tidak otomatis terhapus. Pengguna perlu menghapus
+            file tersebut secara terpisah jika tidak lagi diperlukan.
+        </p>
+        <p>
+            Karena data utama disimpan secara lokal, pengembang tidak
+            memiliki salinan data keuangan pengguna pada server pribadi
+            yang dapat dihapus melalui permintaan penghapusan akun.
+        </p>
+
+        <h2>8. Privasi Anak</h2>
+        <p>
+            FinWise tidak secara khusus dirancang untuk anak-anak.
+            Aplikasi ini tidak menyediakan pengumpulan data pribadi
+            anak melalui server pengembang sebagai bagian dari
+            fitur utamanya.
+        </p>
+        <p>
+            Jika Anda memiliki pertanyaan atau kekhawatiran terkait
+            privasi, silakan hubungi pengembang melalui alamat email
+            yang tercantum di bawah.
+        </p>
+
+        <h2>9. Perubahan Kebijakan Privasi</h2>
+        <p>
+            Kebijakan Privasi ini dapat diperbarui dari waktu ke waktu
+            untuk menyesuaikan perubahan fitur, implementasi aplikasi,
+            atau ketentuan yang berlaku.
+        </p>
+        <p>
+            Setiap perubahan akan dipublikasikan melalui halaman
+            Kebijakan Privasi ini dengan tanggal pembaruan terbaru.
+        </p>
+
+        <h2>10. Kontak Pengembang</h2>
+        <p>
+            Jika Anda memiliki pertanyaan, saran, atau permintaan
+            terkait Kebijakan Privasi ini, silakan hubungi:
+        </p>
+        <p>
+            <strong>Pengembang:</strong> Danda Hudan Nugraha<br>
+            <strong>Aplikasi:</strong> FinWise<br>
+            <strong>Email:</strong>
+            <a href="mailto:thefinwiseapp@gmail.com">
+                thefinwiseapp@gmail.com
+            </a>
+        </p>
+
+    </article>
+
+    <!-- ENGLISH VERSION -->
+    <article id="policy-en" class="policy hidden">
+
+        <p><strong>Effective Date:</strong> December 29, 2026</p>
+        <p><strong>Last Updated:</strong> December 29, 2026</p>
+
+        <h2>1. Introduction</h2>
+        <p>
+            Welcome to FinWise. FinWise is a personal finance management
+            application designed to help users record transactions,
+            manage budgets, track savings, and understand their
+            personal financial situation.
+        </p>
+        <p>
+            This Privacy Policy explains how information is handled
+            when you use FinWise. We are committed to respecting
+            user privacy and applying a local data storage approach
+            on the user's device.
+        </p>
+
+        <h2>2. Information Handled by the Application</h2>
+        <p>
+            FinWise may store and manage information that you
+            directly enter into the application, including:
+        </p>
+        <ul>
+            <li>Income and expense transaction records.</li>
+            <li>Financial account information.</li>
+            <li>Budgets and expense categories.</li>
+            <li>Savings information and financial goals.</li>
+            <li>Borrowing and lending records.</li>
+            <li>Subscriptions and recurring payment information.</li>
+            <li>Information about owned assets.</li>
+            <li>Data used for financial reports and analysis.</li>
+        </ul>
+        <p>
+            This information is used to provide the financial
+            management features within the application.
+        </p>
+
+        <h2>3. Data Storage and Usage</h2>
+        <p>
+            FinWise uses a local Room/SQLite database to store
+            application data on your device.
+        </p>
+        <ul>
+            <li>Financial data is stored locally on your device.</li>
+            <li>The application's core features do not require a connection to an external server.</li>
+            <li>FinWise does not provide account synchronization or cloud storage for its core features.</li>
+            <li>Application widgets read data locally from your device.</li>
+        </ul>
+        <div class="notice">
+            <strong>Local Privacy:</strong>
+            Financial information entered into FinWise is not sent
+            by FinWise to the developer's server to operate
+            the application's core features.
+        </div>
+
+        <h2>4. Data Collection and Sharing</h2>
+        <p>
+            Based on the application's current implementation,
+            FinWise does not use analytics SDKs or advertising SDKs.
+        </p>
+        <p>
+            The developer does not collect or send users' financial
+            information to a private server for analytics, marketing,
+            or advertising purposes.
+        </p>
+        <p>
+            FinWise does not sell, rent, or share users' financial
+            information with third parties for marketing purposes.
+        </p>
+        <p>
+            However, the Android operating system, Google Play,
+            device services, or third-party applications you use
+            may have their own data collection and processing policies.
+            Such activities are outside FinWise's direct control.
+        </p>
+
+        <h2>5. Backup, Restore, and Data Export</h2>
+        <p>
+            FinWise provides backup, restore, and data export
+            features to help users manage and transfer their data.
+        </p>
+        <ul>
+            <li>Backups are created as local files.</li>
+            <li>Backup files are managed by the user.</li>
+            <li>FinWise does not automatically upload backup files to the developer's cloud server.</li>
+            <li>Users are responsible for the storage location and transfer of backup files.</li>
+            <li>Exported files may be saved or shared using a method selected by the user.</li>
+        </ul>
+        <p>
+            Backup and exported files may contain personal financial
+            information. Please store these files securely and avoid
+            sharing them with unauthorized parties.
+        </p>
+        <p>
+            Backup and exported files stored outside the application's
+            internal storage are not automatically deleted when the
+            application is uninstalled or its data is cleared.
+        </p>
+
+        <h2>6. Data Security</h2>
+        <p>
+            FinWise uses local Room/SQLite storage to manage
+            application data. This approach helps limit the processing
+            of financial information through external servers.
+        </p>
+        <p>
+            However, no method of data storage or transmission
+            can be guaranteed to be completely secure.
+            Data security also depends on:
+        </p>
+        <ul>
+            <li>The security of your device.</li>
+            <li>Use of a device screen lock or authentication.</li>
+            <li>The security of backup and exported files.</li>
+            <li>Permissions granted to other applications.</li>
+            <li>Your practices for protecting your device and personal information.</li>
+        </ul>
+        <p>
+            Users are encouraged to secure their devices and avoid
+            sharing files containing financial information with
+            untrusted parties.
+        </p>
+
+        <h2>7. Data Retention and Deletion</h2>
+        <p>
+            Application data is stored locally on your device
+            for as long as it remains available and has not been
+            deleted by you or the device system.
+        </p>
+        <p>
+            You may delete data using the management features
+            available in the application, where applicable,
+            or through your Android device's application settings.
+        </p>
+        <p>
+            Clearing application data or uninstalling FinWise
+            may delete information stored in the application's
+            internal storage. The outcome may depend on the
+            device's storage mechanisms and Android backup settings.
+        </p>
+        <p>
+            Backup and exported files previously saved in external
+            locations are not automatically deleted. Users must
+            delete those files separately if they are no longer needed.
+        </p>
+        <p>
+            Since primary application data is stored locally,
+            the developer does not maintain users' financial data
+            on a private server that can be deleted through
+            an account deletion request.
+        </p>
+
+        <h2>8. Children's Privacy</h2>
+        <p>
+            FinWise is not specifically designed for children.
+            The application does not provide collection of children's
+            personal information through the developer's server
+            as part of its core features.
+        </p>
+        <p>
+            If you have any privacy-related questions or concerns,
+            please contact the developer using the email address
+            provided below.
+        </p>
+
+        <h2>9. Changes to This Privacy Policy</h2>
+        <p>
+            This Privacy Policy may be updated from time to time
+            to reflect changes in application features,
+            implementation, or applicable requirements.
+        </p>
+        <p>
+            Any changes will be published on this Privacy Policy
+            page with an updated revision date.
+        </p>
+
+        <h2>10. Developer Contact</h2>
+        <p>
+            If you have any questions, suggestions, or requests
+            regarding this Privacy Policy, please contact:
+        </p>
+        <p>
+            <strong>Developer:</strong> Danda Hudan Nugraha<br>
+            <strong>Application:</strong> FinWise<br>
+            <strong>Email:</strong
