@@ -553,4 +553,41 @@
         <p>
             <strong>Developer:</strong> Danda Hudan Nugraha<br>
             <strong>Application:</strong> FinWise<br>
-            <strong>Email:</strong
+            <strong>Email:</strong>
+            <a href="mailto:thefinwiseapp@gmail.com">
+                thefinwiseapp@gmail.com
+            </a>
+        </p>
+
+    </article>
+
+</main>
+
+<footer>
+    <p id="footer-text">&copy; 2026 FinWise. Hak cipta dilindungi.</p>
+</footer>
+
+<script>
+    function setLanguage(lang) {
+        const isEn = lang === 'en';
+
+        document.getElementById('policy-id').classList.toggle('hidden', isEn);
+        document.getElementById('policy-en').classList.toggle('hidden', !isEn);
+
+        document.getElementById('id-button').classList.toggle('active', !isEn);
+        document.getElementById('en-button').classList.toggle('active', isEn);
+
+        document.getElementById('header-subtitle').textContent = isEn
+            ? 'Privacy Policy'
+            : 'Kebijakan Privasi';
+
+        document.getElementById('footer-text').textContent = isEn
+            ? '© 2026 FinWise. All rights reserved.'
+            : '© 2026 FinWise. Hak cipta dilindungi.';
+
+        document.documentElement.lang = isEn ? 'en' : 'id';
+    }
+</script>
+
+</body>
+</html>
