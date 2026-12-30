@@ -4,153 +4,830 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Privacy Policy for FinWise, an offline personal finance management application.">
-    <meta name="theme-color" content="#166534">
-    <title>Privacy Policy - FinWise</title>
+    <meta name="theme-color" content="#14532d">
+    <title>Kebijakan Privasi — FinWise</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
-            --primary: #166534;
-            --primary-light: #dcfce7;
-            --text: #1f2937;
-            --muted: #6b7280;
-            --background: #f8fafc;
+            --brand: #166534;
+            --brand-dark: #114c28;
+            --brand-deep: #0c381d;
+            --brand-soft: #eef7f1;
+            --brand-tint: #dcfce7;
+            --brand-muted: #2d7a4a;
+
+            --bg: #f6f8f6;
             --surface: #ffffff;
-            --border: #e5e7eb;
+            --surface-subtle: #fafbfa;
+
+            --ink: #161f1a;
+            --ink-secondary: #3f4d45;
+            --ink-muted: #64746b;
+
+            --border: #e3e8e4;
+            --border-strong: #d0d9d2;
+
+            --shadow-sm: 0 1px 2px rgba(16, 36, 24, 0.04);
+            --shadow-md: 0 8px 30px rgba(16, 36, 24, 0.05), 0 1px 3px rgba(16, 36, 24, 0.04);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+
+            --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+            --topbar-height: 64px;
         }
 
-        * {
+        *,
+        *::before,
+        *::after {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
             margin: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--background);
-            color: var(--text);
-            line-height: 1.7;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            line-height: 1.75;
+            color: var(--ink);
+            background-color: var(--bg);
         }
 
-        header {
-            background: var(--primary);
-            color: white;
-            padding: 42px 20px;
-            text-align: center;
+        /* Reading progress bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #22c55e, var(--brand));
+            z-index: 100;
+            transition: width 0.08s linear;
         }
 
-        header h1 {
-            margin: 0 0 8px;
-            font-size: 32px;
+        /* Sticky Top Navigation */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            height: var(--topbar-height);
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
         }
 
-        header p {
-            margin: 0;
-            opacity: 0.9;
-        }
-
-        .container {
-            width: min(900px, 92%);
-            margin: 30px auto;
-        }
-
-        .language-switch {
+        .topbar-inner {
+            max-width: 1120px;
+            height: 100%;
+            margin: 0 auto;
+            padding: 0 24px;
             display: flex;
-            justify-content: center;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand-mark {
+            display: inline-flex;
+            align-items: center;
             gap: 10px;
-            margin-bottom: 20px;
+            text-decoration: none;
+            color: var(--ink);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: linear-gradient(145deg, var(--brand), var(--brand-dark));
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 6px rgba(22, 101, 52, 0.25);
+            flex-shrink: 0;
+        }
+
+        .brand-logo svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Segmented Language Switch */
+        .language-switch {
+            display: inline-flex;
+            align-items: center;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 2px;
         }
 
         .language-switch button {
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text);
-            padding: 10px 22px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
+            appearance: none;
+            border: none;
+            background: transparent;
+            color: var(--ink-muted);
+            font-family: var(--font-sans);
+            font-size: 13px;
             font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .language-switch button:hover:not(.active) {
+            color: var(--ink);
         }
 
         .language-switch button.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
+            background: var(--surface);
+            color: var(--brand);
+            box-shadow: 0 1px 3px rgba(16, 36, 24, 0.08);
         }
 
-        .policy {
+        .language-switch button:focus-visible {
+            outline: 2px solid var(--brand);
+            outline-offset: 2px;
+        }
+
+        /* Hero Header */
+        .hero {
+            background: linear-gradient(160deg, var(--brand-deep) 0%, var(--brand-dark) 48%, var(--brand) 100%);
+            color: #ffffff;
+            padding: 56px 24px 72px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 82% 18%, rgba(220, 252, 231, 0.14), transparent 52%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-kicker {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(220, 252, 231, 0.88);
+            margin: 0 0 12px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(30px, 4.5vw, 44px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            margin: 0 0 14px;
+            color: #ffffff;
+        }
+
+        .hero-lead {
+            max-width: 620px;
+            margin: 0 0 26px;
+            font-size: 16px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 24px;
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .hero-meta strong {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .hero-meta svg {
+            width: 15px;
+            height: 15px;
+            opacity: 0.8;
+            flex-shrink: 0;
+        }
+
+        /* Main Layout */
+        .page-shell {
+            max-width: 1120px;
+            margin: -34px auto 64px;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 248px minmax(0, 1fr);
+            gap: 32px;
+            align-items: start;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Desktop Sidebar TOC */
+        .toc-sidebar {
+            position: sticky;
+            top: calc(var(--topbar-height) + 24px);
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 30px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+            border-radius: var(--radius-md);
+            padding: 20px 16px;
+            box-shadow: var(--shadow-sm);
         }
 
-        .policy h2 {
-            color: var(--primary);
-            font-size: 21px;
-            margin-top: 30px;
-            margin-bottom: 10px;
+        .toc-title {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted);
+            margin: 0 0 12px;
+            padding: 0 10px;
         }
 
-        .policy h2:first-child {
-            margin-top: 0;
+        .toc-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
         }
 
-        .policy p {
-            margin: 10px 0;
-        }
-
-        .policy ul {
-            padding-left: 22px;
-        }
-
-        .policy li {
-            margin-bottom: 7px;
-        }
-
-        .notice {
-            background: var(--primary-light);
-            border-left: 4px solid var(--primary);
-            padding: 14px 16px;
-            border-radius: 5px;
-            margin: 18px 0;
-        }
-
-        a {
-            color: var(--primary);
+        .toc-list a {
+            display: flex;
+            align-items: baseline;
+            gap: 9px;
+            padding: 7px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 13.5px;
+            line-height: 1.4;
+            color: var(--ink-secondary);
             text-decoration: none;
-            overflow-wrap: anywhere;
+            transition: background-color 0.16s ease, color 0.16s ease;
         }
 
-        a:hover {
-            text-decoration: underline;
+        .toc-list a:hover {
+            background: var(--bg);
+            color: var(--ink);
         }
 
-        footer {
-            text-align: center;
-            color: var(--muted);
-            padding: 25px 15px 35px;
-            font-size: 13px;
+        .toc-list a.active {
+            background: var(--brand-soft);
+            color: var(--brand);
+            font-weight: 600;
         }
 
-        .hidden {
+        .toc-num {
+            font-size: 11.5px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: var(--ink-muted);
+            min-width: 18px;
+        }
+
+        .toc-list a.active .toc-num {
+            color: var(--brand);
+        }
+
+        /* Mobile Collapsible TOC */
+        .toc-mobile {
+            display: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .toc-mobile summary {
+            list-style: none;
+            padding: 15px 18px;
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--ink);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            user-select: none;
+        }
+
+        .toc-mobile summary::-webkit-details-marker {
             display: none;
         }
 
-        @media (max-width: 600px) {
-            header {
-                padding: 32px 15px;
+        .toc-mobile summary svg {
+            width: 18px;
+            height: 18px;
+            color: var(--ink-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .toc-mobile[open] summary svg {
+            transform: rotate(180deg);
+        }
+
+        .toc-mobile .toc-list {
+            padding: 4px 12px 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Policy Document Sheet */
+        .policy-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        /* At-a-Glance Summary Strip */
+        .summary-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: var(--surface-subtle);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-item {
+            padding: 20px 24px;
+            position: relative;
+        }
+
+        .summary-item + .summary-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 20px;
+            bottom: 20px;
+            width: 1px;
+            background: var(--border);
+        }
+
+        .summary-label {
+            font-size: 11.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--brand-muted);
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.35;
+        }
+
+        .summary-desc {
+            font-size: 13px;
+            color: var(--ink-muted);
+            line-height: 1.45;
+            margin-top: 3px;
+        }
+
+        /* Policy Content Body */
+        .policy-body {
+            padding: 40px 48px 48px;
+        }
+
+        .policy-section {
+            scroll-margin-top: calc(var(--topbar-height) + 28px);
+            padding-top: 32px;
+            margin-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+
+        .policy-section:first-child {
+            padding-top: 0;
+            margin-top: 0;
+            border-top: none;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin: 0 0 14px;
+        }
+
+        .section-num {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: var(--brand);
+            background: var(--brand-soft);
+            padding: 3px 9px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            transform: translateY(-1px);
+        }
+
+        .policy-section h2 {
+            font-family: var(--font-display);
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            color: var(--ink);
+            margin: 0;
+        }
+
+        .policy-section p {
+            margin: 0 0 14px;
+            color: var(--ink-secondary);
+            max-width: 68ch;
+        }
+
+        .policy-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Clean Custom Lists */
+        .policy-section ul {
+            list-style: none;
+            margin: 14px 0 18px;
+            padding: 0;
+            max-width: 68ch;
+        }
+
+        .policy-section li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 9px;
+            color: var(--ink-secondary);
+        }
+
+        .policy-section li:last-child {
+            margin-bottom: 0;
+        }
+
+        .policy-section li::before {
+            content: '';
+            position: absolute;
+            left: 3px;
+            top: 11px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--brand);
+            opacity: 0.72;
+        }
+
+        /* Notice Callout */
+        .notice {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            background: var(--brand-soft);
+            border: 1px solid rgba(22, 101, 52, 0.14);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            margin: 22px 0 6px;
+            max-width: 68ch;
+        }
+
+        .notice-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--brand);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .notice-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .notice-content strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--brand-dark);
+            margin-bottom: 3px;
+        }
+
+        .notice-content p {
+            margin: 0;
+            font-size: 14.5px;
+            line-height: 1.65;
+            color: var(--ink-secondary);
+        }
+
+        /* Developer Contact Box */
+        .contact-box {
+            margin-top: 18px;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 22px 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px 24px;
+            max-width: 68ch;
+        }
+
+        .contact-field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink-muted);
+            margin-bottom: 3px;
+        }
+
+        .contact-field-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--ink);
+            overflow-wrap: anywhere;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--brand);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.15s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--brand-dark);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .contact-link svg {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+            padding: 28px 24px;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 13.5px;
+            color: var(--ink-muted);
+        }
+
+        .footer-inner a {
+            color: var(--brand);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .footer-inner a:hover {
+            text-decoration: underline;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--ink);
+            box-shadow: 0 6px 20px rgba(16, 36, 24, 0.12);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(10px);
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+            z-index: 40;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .back-to-top:hover {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #ffffff;
+        }
+
+        .back-to-top svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Subtle fade transition when switching language */
+        .policy-view {
+            animation: fadeIn 0.22s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .page-shell {
+                grid-template-columns: 1fr;
+                gap: 0;
+                margin-top: -28px;
             }
 
-            header h1 {
-                font-size: 27px;
+            .toc-sidebar {
+                display: none;
             }
 
-            .policy {
-                padding: 21px 18px;
+            .toc-mobile {
+                display: block;
             }
 
-            .policy h2 {
+            .policy-body {
+                padding: 32px 28px 36px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .topbar-inner {
+                padding: 0 16px;
+            }
+
+            .language-switch button {
+                padding: 6px 11px;
+                font-size: 12.5px;
+            }
+
+            .hero {
+                padding: 40px 16px 56px;
+            }
+
+            .page-shell {
+                padding: 0 16px;
+                margin-bottom: 44px;
+            }
+
+            .summary-strip {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-item {
+                padding: 16px 20px;
+            }
+
+            .summary-item + .summary-item::before {
+                left: 20px;
+                right: 20px;
+                top: 0;
+                bottom: auto;
+                width: auto;
+                height: 1px;
+            }
+
+            .policy-body {
+                padding: 26px 20px 30px;
+            }
+
+            .policy-section h2 {
                 font-size: 19px;
+            }
+
+            .notice {
+                flex-direction: column;
+                gap: 10px;
+                padding: 16px;
+            }
+
+            .contact-box {
+                padding: 18px;
+            }
+
+            .back-to-top {
+                right: 16px;
+                bottom: 16px;
+            }
+        }
+
+        @media print {
+            .topbar,
+            .toc-sidebar,
+            .toc-mobile,
+            .back-to-top,
+            .progress-bar {
+                display: none !important;
+            }
+
+            body {
+                background: #ffffff;
+            }
+
+            .hero {
+                background: none;
+                color: #000000;
+                padding: 0 0 20px;
+                border-bottom: 2px solid #000000;
+            }
+
+            .hero h1,
+            .hero-kicker,
+            .hero-lead,
+            .hero-meta,
+            .hero-meta strong {
+                color: #000000;
+            }
+
+            .page-shell {
+                display: block;
+                margin: 20px 0 0;
+                padding: 0;
+            }
+
+            .policy-card {
+                border: none;
+                box-shadow: none;
+            }
+
+            .policy-body {
+                padding: 20px 0;
             }
         }
     </style>
@@ -158,435 +835,860 @@
 
 <body>
 
-<header>
-    <h1>FinWise</h1>
-    <p id="header-subtitle">Kebijakan Privasi</p>
+<div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+<nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+        <a href="#top" class="brand-mark">
+            <span class="brand-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </span>
+            <span>FinWise</span>
+        </a>
+
+        <div class="language-switch" role="group" aria-label="Language selector">
+            <button type="button" id="id-button" class="active" aria-pressed="true" onclick="setLanguage('id')">Indonesia</button>
+            <button type="button" id="en-button" aria-pressed="false" onclick="setLanguage('en')">English</button>
+        </div>
+    </div>
+</nav>
+
+<header class="hero" id="top">
+    <div class="hero-inner">
+        <p class="hero-kicker" id="hero-kicker">Dokumen Legal</p>
+        <h1 id="hero-title">Kebijakan Privasi</h1>
+        <p class="hero-lead" id="hero-lead">
+            Penjelasan transparan mengenai bagaimana FinWise menyimpan, mengelola, dan melindungi data keuangan pribadi Anda secara lokal di perangkat.
+        </p>
+        <div class="hero-meta">
+            <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span id="meta-effective-label">Berlaku:</span>
+                <strong id="meta-effective-date">29 Desember 2026</strong>
+            </span>
+            <span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span id="meta-updated-label">Diperbarui:</span>
+                <strong id="meta-updated-date">29 Desember 2026</strong>
+            </span>
+        </div>
+    </div>
 </header>
 
-<main class="container">
+<div class="page-shell">
 
-    <div class="language-switch">
-        <button id="id-button" class="active"
-            onclick="setLanguage('id')">Bahasa Indonesia</button>
-        <button id="en-button"
-            onclick="setLanguage('en')">English</button>
-    </div>
+    <!-- DESKTOP STICKY TOC -->
+    <aside class="toc-sidebar" aria-label="Table of contents">
+        <p class="toc-title" id="toc-title-desktop">Daftar Isi</p>
 
-    <!-- INDONESIAN VERSION -->
-    <article id="policy-id" class="policy">
-
-        <p><strong>Tanggal Berlaku:</strong> 29 Desember 2026</p>
-        <p><strong>Terakhir Diperbarui:</strong> 29 Desember 2026</p>
-
-        <h2>1. Pendahuluan</h2>
-        <p>
-            Selamat datang di FinWise. FinWise adalah aplikasi pengelolaan
-            keuangan pribadi yang dirancang untuk membantu pengguna
-            mencatat transaksi, mengelola anggaran, memantau tabungan,
-            dan memahami kondisi keuangan pribadi.
-        </p>
-        <p>
-            Kebijakan Privasi ini menjelaskan bagaimana data ditangani
-            ketika Anda menggunakan aplikasi FinWise. Kami berkomitmen
-            untuk menjaga privasi pengguna dan menerapkan pendekatan
-            penyimpanan data secara lokal pada perangkat.
-        </p>
-
-        <h2>2. Informasi yang Dikelola Aplikasi</h2>
-        <p>
-            FinWise dapat menyimpan dan mengelola informasi yang Anda
-            masukkan secara langsung ke dalam aplikasi, termasuk:
-        </p>
-        <ul>
-            <li>Data transaksi pemasukan dan pengeluaran.</li>
-            <li>Informasi akun atau rekening keuangan.</li>
-            <li>Data anggaran dan kategori pengeluaran.</li>
-            <li>Informasi tabungan dan tujuan keuangan.</li>
-            <li>Data utang dan piutang.</li>
-            <li>Informasi langganan dan pembayaran berulang.</li>
-            <li>Informasi aset yang dimiliki.</li>
-            <li>Data yang digunakan untuk laporan dan analisis keuangan.</li>
+        <ul class="toc-list" id="toc-id-desktop">
+            <li><a href="#id-1" class="active"><span class="toc-num">01</span>Pendahuluan</a></li>
+            <li><a href="#id-2"><span class="toc-num">02</span>Informasi yang Dikelola</a></li>
+            <li><a href="#id-3"><span class="toc-num">03</span>Penyimpanan &amp; Penggunaan</a></li>
+            <li><a href="#id-4"><span class="toc-num">04</span>Pengumpulan &amp; Pembagian</a></li>
+            <li><a href="#id-5"><span class="toc-num">05</span>Backup, Restore &amp; Ekspor</a></li>
+            <li><a href="#id-6"><span class="toc-num">06</span>Keamanan Data</a></li>
+            <li><a href="#id-7"><span class="toc-num">07</span>Retensi &amp; Penghapusan</a></li>
+            <li><a href="#id-8"><span class="toc-num">08</span>Privasi Anak</a></li>
+            <li><a href="#id-9"><span class="toc-num">09</span>Perubahan Kebijakan</a></li>
+            <li><a href="#id-10"><span class="toc-num">10</span>Kontak Pengembang</a></li>
         </ul>
-        <p>
-            Informasi tersebut digunakan untuk menyediakan fungsi
-            pengelolaan keuangan di dalam aplikasi.
-        </p>
 
-        <h2>3. Penyimpanan dan Penggunaan Data</h2>
-        <p>
-            FinWise menggunakan database lokal Room/SQLite untuk
-            menyimpan data aplikasi pada perangkat Anda.
-        </p>
-        <ul>
-            <li>Data keuangan disimpan secara lokal pada perangkat.</li>
-            <li>Fitur utama aplikasi tidak memerlukan koneksi ke server eksternal.</li>
-            <li>FinWise tidak menyediakan sinkronisasi akun atau penyimpanan cloud untuk fitur utama.</li>
-            <li>Widget aplikasi membaca data secara lokal dari perangkat.</li>
+        <ul class="toc-list hidden" id="toc-en-desktop">
+            <li><a href="#en-1" class="active"><span class="toc-num">01</span>Introduction</a></li>
+            <li><a href="#en-2"><span class="toc-num">02</span>Information Handled</a></li>
+            <li><a href="#en-3"><span class="toc-num">03</span>Data Storage &amp; Usage</a></li>
+            <li><a href="#en-4"><span class="toc-num">04</span>Collection &amp; Sharing</a></li>
+            <li><a href="#en-5"><span class="toc-num">05</span>Backup, Restore &amp; Export</a></li>
+            <li><a href="#en-6"><span class="toc-num">06</span>Data Security</a></li>
+            <li><a href="#en-7"><span class="toc-num">07</span>Retention &amp; Deletion</a></li>
+            <li><a href="#en-8"><span class="toc-num">08</span>Children's Privacy</a></li>
+            <li><a href="#en-9"><span class="toc-num">09</span>Changes to Policy</a></li>
+            <li><a href="#en-10"><span class="toc-num">10</span>Developer Contact</a></li>
         </ul>
-        <div class="notice">
-            <strong>Privasi Lokal:</strong>
-            Data keuangan yang Anda masukkan tidak dikirimkan oleh
-            FinWise ke server milik pengembang untuk menjalankan
-            fitur utama aplikasi.
-        </div>
+    </aside>
 
-        <h2>4. Pengumpulan dan Pembagian Data</h2>
-        <p>
-            Berdasarkan implementasi aplikasi saat ini, FinWise tidak
-            menggunakan SDK analitik maupun SDK periklanan.
-        </p>
-        <p>
-            Pengembang tidak mengumpulkan atau mengirimkan data keuangan
-            pengguna ke server pribadi untuk tujuan analitik, pemasaran,
-            atau periklanan.
-        </p>
-        <p>
-            FinWise tidak menjual, menyewakan, atau membagikan data
-            keuangan pengguna kepada pihak ketiga untuk tujuan pemasaran.
-        </p>
-        <p>
-            Namun, sistem operasi Android, Google Play, layanan perangkat,
-            atau aplikasi pihak ketiga yang Anda gunakan dapat memiliki
-            kebijakan pengumpulan dan pemrosesan data masing-masing.
-            Aktivitas tersebut berada di luar kendali langsung FinWise.
-        </p>
+    <!-- MAIN CONTENT -->
+    <main>
 
-        <h2>5. Backup, Restore, dan Ekspor Data</h2>
-        <p>
-            FinWise menyediakan fitur backup, restore, dan ekspor data
-            untuk membantu pengguna mengelola serta memindahkan data.
-        </p>
-        <ul>
-            <li>Backup dibuat dalam bentuk file lokal.</li>
-            <li>File backup dikelola oleh pengguna.</li>
-            <li>FinWise tidak mengunggah file backup secara otomatis ke server cloud milik pengembang.</li>
-            <li>Pengguna bertanggung jawab atas lokasi penyimpanan dan pemindahan file backup.</li>
-            <li>File ekspor dapat disimpan atau dibagikan melalui metode yang dipilih pengguna.</li>
-        </ul>
-        <p>
-            File backup dan ekspor dapat berisi informasi keuangan pribadi.
-            Pastikan file tersebut disimpan di lokasi yang aman dan tidak
-            dibagikan kepada pihak yang tidak berwenang.
-        </p>
-        <p>
-            File backup atau ekspor yang disimpan di luar penyimpanan
-            internal aplikasi tidak otomatis terhapus ketika aplikasi
-            dihapus atau data aplikasi dibersihkan.
-        </p>
+        <!-- MOBILE COLLAPSIBLE TOC -->
+        <details class="toc-mobile" id="toc-mobile">
+            <summary>
+                <span id="toc-title-mobile">Daftar Isi</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                </svg>
+            </summary>
 
-        <h2>6. Keamanan Data</h2>
-        <p>
-            FinWise menggunakan penyimpanan lokal Room/SQLite untuk
-            mengelola data aplikasi. Pendekatan ini membantu membatasi
-            pemrosesan data keuangan melalui server eksternal.
-        </p>
-        <p>
-            Meskipun demikian, tidak ada metode penyimpanan atau
-            transmisi data yang dapat dijamin sepenuhnya aman.
-            Keamanan data juga bergantung pada:
-        </p>
-        <ul>
-            <li>Keamanan perangkat yang Anda gunakan.</li>
-            <li>Penggunaan kunci layar atau autentikasi perangkat.</li>
-            <li>Keamanan file backup dan ekspor.</li>
-            <li>Akses yang diberikan kepada aplikasi lain.</li>
-            <li>Kebiasaan pengguna dalam menjaga perangkat dan data pribadi.</li>
-        </ul>
-        <p>
-            Pengguna disarankan untuk menjaga keamanan perangkat dan
-            tidak membagikan file yang berisi informasi keuangan
-            kepada pihak yang tidak dipercaya.
-        </p>
+            <ul class="toc-list" id="toc-id-mobile">
+                <li><a href="#id-1"><span class="toc-num">01</span>Pendahuluan</a></li>
+                <li><a href="#id-2"><span class="toc-num">02</span>Informasi yang Dikelola Aplikasi</a></li>
+                <li><a href="#id-3"><span class="toc-num">03</span>Penyimpanan dan Penggunaan Data</a></li>
+                <li><a href="#id-4"><span class="toc-num">04</span>Pengumpulan dan Pembagian Data</a></li>
+                <li><a href="#id-5"><span class="toc-num">05</span>Backup, Restore, dan Ekspor Data</a></li>
+                <li><a href="#id-6"><span class="toc-num">06</span>Keamanan Data</a></li>
+                <li><a href="#id-7"><span class="toc-num">07</span>Retensi dan Penghapusan Data</a></li>
+                <li><a href="#id-8"><span class="toc-num">08</span>Privasi Anak</a></li>
+                <li><a href="#id-9"><span class="toc-num">09</span>Perubahan Kebijakan Privasi</a></li>
+                <li><a href="#id-10"><span class="toc-num">10</span>Kontak Pengembang</a></li>
+            </ul>
 
-        <h2>7. Retensi dan Penghapusan Data</h2>
-        <p>
-            Data aplikasi disimpan secara lokal pada perangkat selama
-            data tersebut masih tersedia dan belum dihapus oleh pengguna
-            atau sistem perangkat.
-        </p>
-        <p>
-            Anda dapat menghapus data melalui fitur pengelolaan yang
-            tersedia di aplikasi, apabila tersedia, atau melalui
-            pengaturan aplikasi pada perangkat Android.
-        </p>
-        <p>
-            Menghapus data aplikasi atau menghapus instalasi FinWise
-            dapat menghapus data yang tersimpan dalam penyimpanan
-            internal aplikasi. Hasilnya dapat bergantung pada mekanisme
-            penyimpanan dan pengaturan pencadangan perangkat Android.
-        </p>
-        <p>
-            File backup dan ekspor yang sebelumnya disimpan di lokasi
-            eksternal tidak otomatis terhapus. Pengguna perlu menghapus
-            file tersebut secara terpisah jika tidak lagi diperlukan.
-        </p>
-        <p>
-            Karena data utama disimpan secara lokal, pengembang tidak
-            memiliki salinan data keuangan pengguna pada server pribadi
-            yang dapat dihapus melalui permintaan penghapusan akun.
-        </p>
+            <ul class="toc-list hidden" id="toc-en-mobile">
+                <li><a href="#en-1"><span class="toc-num">01</span>Introduction</a></li>
+                <li><a href="#en-2"><span class="toc-num">02</span>Information Handled by the Application</a></li>
+                <li><a href="#en-3"><span class="toc-num">03</span>Data Storage and Usage</a></li>
+                <li><a href="#en-4"><span class="toc-num">04</span>Data Collection and Sharing</a></li>
+                <li><a href="#en-5"><span class="toc-num">05</span>Backup, Restore, and Data Export</a></li>
+                <li><a href="#en-6"><span class="toc-num">06</span>Data Security</a></li>
+                <li><a href="#en-7"><span class="toc-num">07</span>Data Retention and Deletion</a></li>
+                <li><a href="#en-8"><span class="toc-num">08</span>Children's Privacy</a></li>
+                <li><a href="#en-9"><span class="toc-num">09</span>Changes to This Privacy Policy</a></li>
+                <li><a href="#en-10"><span class="toc-num">10</span>Developer Contact</a></li>
+            </ul>
+        </details>
 
-        <h2>8. Privasi Anak</h2>
-        <p>
-            FinWise tidak secara khusus dirancang untuk anak-anak.
-            Aplikasi ini tidak menyediakan pengumpulan data pribadi
-            anak melalui server pengembang sebagai bagian dari
-            fitur utamanya.
-        </p>
-        <p>
-            Jika Anda memiliki pertanyaan atau kekhawatiran terkait
-            privasi, silakan hubungi pengembang melalui alamat email
-            yang tercantum di bawah.
-        </p>
+        <!-- INDONESIAN VERSION -->
+        <article id="policy-id" class="policy-card policy-view">
 
-        <h2>9. Perubahan Kebijakan Privasi</h2>
-        <p>
-            Kebijakan Privasi ini dapat diperbarui dari waktu ke waktu
-            untuk menyesuaikan perubahan fitur, implementasi aplikasi,
-            atau ketentuan yang berlaku.
-        </p>
-        <p>
-            Setiap perubahan akan dipublikasikan melalui halaman
-            Kebijakan Privasi ini dengan tanggal pembaruan terbaru.
-        </p>
+            <div class="summary-strip" aria-label="Ringkasan privasi">
+                <div class="summary-item">
+                    <div class="summary-label">Penyimpanan</div>
+                    <div class="summary-value">100% Lokal di Perangkat</div>
+                    <div class="summary-desc">Database Room/SQLite tanpa server cloud.</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Pelacakan</div>
+                    <div class="summary-value">Tanpa Iklan &amp; Analitik</div>
+                    <div class="summary-desc">Tidak ada SDK iklan atau pelacak data.</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Kepemilikan</div>
+                    <div class="summary-value">Kendali Penuh Pengguna</div>
+                    <div class="summary-desc">Backup, ekspor, dan hapus data kapan saja.</div>
+                </div>
+            </div>
 
-        <h2>10. Kontak Pengembang</h2>
-        <p>
-            Jika Anda memiliki pertanyaan, saran, atau permintaan
-            terkait Kebijakan Privasi ini, silakan hubungi:
-        </p>
-        <p>
-            <strong>Pengembang:</strong> Danda Hudan Nugraha<br>
-            <strong>Aplikasi:</strong> FinWise<br>
-            <strong>Email:</strong>
-            <a href="mailto:thefinwiseapp@gmail.com">
-                thefinwiseapp@gmail.com
-            </a>
-        </p>
+            <div class="policy-body">
 
-    </article>
+                <section class="policy-section" id="id-1">
+                    <div class="section-heading">
+                        <span class="section-num">01</span>
+                        <h2>Pendahuluan</h2>
+                    </div>
+                    <p>
+                        Selamat datang di FinWise. FinWise adalah aplikasi pengelolaan
+                        keuangan pribadi yang dirancang untuk membantu pengguna
+                        mencatat transaksi, mengelola anggaran, memantau tabungan,
+                        dan memahami kondisi keuangan pribadi.
+                    </p>
+                    <p>
+                        Kebijakan Privasi ini menjelaskan bagaimana data ditangani
+                        ketika Anda menggunakan aplikasi FinWise. Kami berkomitmen
+                        untuk menjaga privasi pengguna dan menerapkan pendekatan
+                        penyimpanan data secara lokal pada perangkat.
+                    </p>
+                </section>
 
-    <!-- ENGLISH VERSION -->
-    <article id="policy-en" class="policy hidden">
+                <section class="policy-section" id="id-2">
+                    <div class="section-heading">
+                        <span class="section-num">02</span>
+                        <h2>Informasi yang Dikelola Aplikasi</h2>
+                    </div>
+                    <p>
+                        FinWise dapat menyimpan dan mengelola informasi yang Anda
+                        masukkan secara langsung ke dalam aplikasi, termasuk:
+                    </p>
+                    <ul>
+                        <li>Data transaksi pemasukan dan pengeluaran.</li>
+                        <li>Informasi akun atau rekening keuangan.</li>
+                        <li>Data anggaran dan kategori pengeluaran.</li>
+                        <li>Informasi tabungan dan tujuan keuangan.</li>
+                        <li>Data utang dan piutang.</li>
+                        <li>Informasi langganan dan pembayaran berulang.</li>
+                        <li>Informasi aset yang dimiliki.</li>
+                        <li>Data yang digunakan untuk laporan dan analisis keuangan.</li>
+                    </ul>
+                    <p>
+                        Informasi tersebut digunakan untuk menyediakan fungsi
+                        pengelolaan keuangan di dalam aplikasi.
+                    </p>
+                </section>
 
-        <p><strong>Effective Date:</strong> December 29, 2026</p>
-        <p><strong>Last Updated:</strong> December 29, 2026</p>
+                <section class="policy-section" id="id-3">
+                    <div class="section-heading">
+                        <span class="section-num">03</span>
+                        <h2>Penyimpanan dan Penggunaan Data</h2>
+                    </div>
+                    <p>
+                        FinWise menggunakan database lokal Room/SQLite untuk
+                        menyimpan data aplikasi pada perangkat Anda.
+                    </p>
+                    <ul>
+                        <li>Data keuangan disimpan secara lokal pada perangkat.</li>
+                        <li>Fitur utama aplikasi tidak memerlukan koneksi ke server eksternal.</li>
+                        <li>FinWise tidak menyediakan sinkronisasi akun atau penyimpanan cloud untuk fitur utama.</li>
+                        <li>Widget aplikasi membaca data secara lokal dari perangkat.</li>
+                    </ul>
+                    <div class="notice">
+                        <span class="notice-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </span>
+                        <div class="notice-content">
+                            <strong>Privasi Lokal</strong>
+                            <p>
+                                Data keuangan yang Anda masukkan tidak dikirimkan oleh
+                                FinWise ke server milik pengembang untuk menjalankan
+                                fitur utama aplikasi.
+                            </p>
+                        </div>
+                    </div>
+                </section>
 
-        <h2>1. Introduction</h2>
-        <p>
-            Welcome to FinWise. FinWise is a personal finance management
-            application designed to help users record transactions,
-            manage budgets, track savings, and understand their
-            personal financial situation.
-        </p>
-        <p>
-            This Privacy Policy explains how information is handled
-            when you use FinWise. We are committed to respecting
-            user privacy and applying a local data storage approach
-            on the user's device.
-        </p>
+                <section class="policy-section" id="id-4">
+                    <div class="section-heading">
+                        <span class="section-num">04</span>
+                        <h2>Pengumpulan dan Pembagian Data</h2>
+                    </div>
+                    <p>
+                        Berdasarkan implementasi aplikasi saat ini, FinWise tidak
+                        menggunakan SDK analitik maupun SDK periklanan.
+                    </p>
+                    <p>
+                        Pengembang tidak mengumpulkan atau mengirimkan data keuangan
+                        pengguna ke server pribadi untuk tujuan analitik, pemasaran,
+                        atau periklanan.
+                    </p>
+                    <p>
+                        FinWise tidak menjual, menyewakan, atau membagikan data
+                        keuangan pengguna kepada pihak ketiga untuk tujuan pemasaran.
+                    </p>
+                    <p>
+                        Namun, sistem operasi Android, Google Play, layanan perangkat,
+                        atau aplikasi pihak ketiga yang Anda gunakan dapat memiliki
+                        kebijakan pengumpulan dan pemrosesan data masing-masing.
+                        Aktivitas tersebut berada di luar kendali langsung FinWise.
+                    </p>
+                </section>
 
-        <h2>2. Information Handled by the Application</h2>
-        <p>
-            FinWise may store and manage information that you
-            directly enter into the application, including:
-        </p>
-        <ul>
-            <li>Income and expense transaction records.</li>
-            <li>Financial account information.</li>
-            <li>Budgets and expense categories.</li>
-            <li>Savings information and financial goals.</li>
-            <li>Borrowing and lending records.</li>
-            <li>Subscriptions and recurring payment information.</li>
-            <li>Information about owned assets.</li>
-            <li>Data used for financial reports and analysis.</li>
-        </ul>
-        <p>
-            This information is used to provide the financial
-            management features within the application.
-        </p>
+                <section class="policy-section" id="id-5">
+                    <div class="section-heading">
+                        <span class="section-num">05</span>
+                        <h2>Backup, Restore, dan Ekspor Data</h2>
+                    </div>
+                    <p>
+                        FinWise menyediakan fitur backup, restore, dan ekspor data
+                        untuk membantu pengguna mengelola serta memindahkan data.
+                    </p>
+                    <ul>
+                        <li>Backup dibuat dalam bentuk file lokal.</li>
+                        <li>File backup dikelola oleh pengguna.</li>
+                        <li>FinWise tidak mengunggah file backup secara otomatis ke server cloud milik pengembang.</li>
+                        <li>Pengguna bertanggung jawab atas lokasi penyimpanan dan pemindahan file backup.</li>
+                        <li>File ekspor dapat disimpan atau dibagikan melalui metode yang dipilih pengguna.</li>
+                    </ul>
+                    <p>
+                        File backup dan ekspor dapat berisi informasi keuangan pribadi.
+                        Pastikan file tersebut disimpan di lokasi yang aman dan tidak
+                        dibagikan kepada pihak yang tidak berwenang.
+                    </p>
+                    <p>
+                        File backup atau ekspor yang disimpan di luar penyimpanan
+                        internal aplikasi tidak otomatis terhapus ketika aplikasi
+                        dihapus atau data aplikasi dibersihkan.
+                    </p>
+                </section>
 
-        <h2>3. Data Storage and Usage</h2>
-        <p>
-            FinWise uses a local Room/SQLite database to store
-            application data on your device.
-        </p>
-        <ul>
-            <li>Financial data is stored locally on your device.</li>
-            <li>The application's core features do not require a connection to an external server.</li>
-            <li>FinWise does not provide account synchronization or cloud storage for its core features.</li>
-            <li>Application widgets read data locally from your device.</li>
-        </ul>
-        <div class="notice">
-            <strong>Local Privacy:</strong>
-            Financial information entered into FinWise is not sent
-            by FinWise to the developer's server to operate
-            the application's core features.
-        </div>
+                <section class="policy-section" id="id-6">
+                    <div class="section-heading">
+                        <span class="section-num">06</span>
+                        <h2>Keamanan Data</h2>
+                    </div>
+                    <p>
+                        FinWise menggunakan penyimpanan lokal Room/SQLite untuk
+                        mengelola data aplikasi. Pendekatan ini membantu membatasi
+                        pemrosesan data keuangan melalui server eksternal.
+                    </p>
+                    <p>
+                        Meskipun demikian, tidak ada metode penyimpanan atau
+                        transmisi data yang dapat dijamin sepenuhnya aman.
+                        Keamanan data juga bergantung pada:
+                    </p>
+                    <ul>
+                        <li>Keamanan perangkat yang Anda gunakan.</li>
+                        <li>Penggunaan kunci layar atau autentikasi perangkat.</li>
+                        <li>Keamanan file backup dan ekspor.</li>
+                        <li>Akses yang diberikan kepada aplikasi lain.</li>
+                        <li>Kebiasaan pengguna dalam menjaga perangkat dan data pribadi.</li>
+                    </ul>
+                    <p>
+                        Pengguna disarankan untuk menjaga keamanan perangkat dan
+                        tidak membagikan file yang berisi informasi keuangan
+                        kepada pihak yang tidak dipercaya.
+                    </p>
+                </section>
 
-        <h2>4. Data Collection and Sharing</h2>
-        <p>
-            Based on the application's current implementation,
-            FinWise does not use analytics SDKs or advertising SDKs.
-        </p>
-        <p>
-            The developer does not collect or send users' financial
-            information to a private server for analytics, marketing,
-            or advertising purposes.
-        </p>
-        <p>
-            FinWise does not sell, rent, or share users' financial
-            information with third parties for marketing purposes.
-        </p>
-        <p>
-            However, the Android operating system, Google Play,
-            device services, or third-party applications you use
-            may have their own data collection and processing policies.
-            Such activities are outside FinWise's direct control.
-        </p>
+                <section class="policy-section" id="id-7">
+                    <div class="section-heading">
+                        <span class="section-num">07</span>
+                        <h2>Retensi dan Penghapusan Data</h2>
+                    </div>
+                    <p>
+                        Data aplikasi disimpan secara lokal pada perangkat selama
+                        data tersebut masih tersedia dan belum dihapus oleh pengguna
+                        atau sistem perangkat.
+                    </p>
+                    <p>
+                        Anda dapat menghapus data melalui fitur pengelolaan yang
+                        tersedia di aplikasi, apabila tersedia, atau melalui
+                        pengaturan aplikasi pada perangkat Android.
+                    </p>
+                    <p>
+                        Menghapus data aplikasi atau menghapus instalasi FinWise
+                        dapat menghapus data yang tersimpan dalam penyimpanan
+                        internal aplikasi. Hasilnya dapat bergantung pada mekanisme
+                        penyimpanan dan pengaturan pencadangan perangkat Android.
+                    </p>
+                    <p>
+                        File backup dan ekspor yang sebelumnya disimpan di lokasi
+                        eksternal tidak otomatis terhapus. Pengguna perlu menghapus
+                        file tersebut secara terpisah jika tidak lagi diperlukan.
+                    </p>
+                    <p>
+                        Karena data utama disimpan secara lokal, pengembang tidak
+                        memiliki salinan data keuangan pengguna pada server pribadi
+                        yang dapat dihapus melalui permintaan penghapusan akun.
+                    </p>
+                </section>
 
-        <h2>5. Backup, Restore, and Data Export</h2>
-        <p>
-            FinWise provides backup, restore, and data export
-            features to help users manage and transfer their data.
-        </p>
-        <ul>
-            <li>Backups are created as local files.</li>
-            <li>Backup files are managed by the user.</li>
-            <li>FinWise does not automatically upload backup files to the developer's cloud server.</li>
-            <li>Users are responsible for the storage location and transfer of backup files.</li>
-            <li>Exported files may be saved or shared using a method selected by the user.</li>
-        </ul>
-        <p>
-            Backup and exported files may contain personal financial
-            information. Please store these files securely and avoid
-            sharing them with unauthorized parties.
-        </p>
-        <p>
-            Backup and exported files stored outside the application's
-            internal storage are not automatically deleted when the
-            application is uninstalled or its data is cleared.
-        </p>
+                <section class="policy-section" id="id-8">
+                    <div class="section-heading">
+                        <span class="section-num">08</span>
+                        <h2>Privasi Anak</h2>
+                    </div>
+                    <p>
+                        FinWise tidak secara khusus dirancang untuk anak-anak.
+                        Aplikasi ini tidak menyediakan pengumpulan data pribadi
+                        anak melalui server pengembang sebagai bagian dari
+                        fitur utamanya.
+                    </p>
+                    <p>
+                        Jika Anda memiliki pertanyaan atau kekhawatiran terkait
+                        privasi, silakan hubungi pengembang melalui alamat email
+                        yang tercantum di bawah.
+                    </p>
+                </section>
 
-        <h2>6. Data Security</h2>
-        <p>
-            FinWise uses local Room/SQLite storage to manage
-            application data. This approach helps limit the processing
-            of financial information through external servers.
-        </p>
-        <p>
-            However, no method of data storage or transmission
-            can be guaranteed to be completely secure.
-            Data security also depends on:
-        </p>
-        <ul>
-            <li>The security of your device.</li>
-            <li>Use of a device screen lock or authentication.</li>
-            <li>The security of backup and exported files.</li>
-            <li>Permissions granted to other applications.</li>
-            <li>Your practices for protecting your device and personal information.</li>
-        </ul>
-        <p>
-            Users are encouraged to secure their devices and avoid
-            sharing files containing financial information with
-            untrusted parties.
-        </p>
+                <section class="policy-section" id="id-9">
+                    <div class="section-heading">
+                        <span class="section-num">09</span>
+                        <h2>Perubahan Kebijakan Privasi</h2>
+                    </div>
+                    <p>
+                        Kebijakan Privasi ini dapat diperbarui dari waktu ke waktu
+                        untuk menyesuaikan perubahan fitur, implementasi aplikasi,
+                        atau ketentuan yang berlaku.
+                    </p>
+                    <p>
+                        Setiap perubahan akan dipublikasikan melalui halaman
+                        Kebijakan Privasi ini dengan tanggal pembaruan terbaru.
+                    </p>
+                </section>
 
-        <h2>7. Data Retention and Deletion</h2>
-        <p>
-            Application data is stored locally on your device
-            for as long as it remains available and has not been
-            deleted by you or the device system.
-        </p>
-        <p>
-            You may delete data using the management features
-            available in the application, where applicable,
-            or through your Android device's application settings.
-        </p>
-        <p>
-            Clearing application data or uninstalling FinWise
-            may delete information stored in the application's
-            internal storage. The outcome may depend on the
-            device's storage mechanisms and Android backup settings.
-        </p>
-        <p>
-            Backup and exported files previously saved in external
-            locations are not automatically deleted. Users must
-            delete those files separately if they are no longer needed.
-        </p>
-        <p>
-            Since primary application data is stored locally,
-            the developer does not maintain users' financial data
-            on a private server that can be deleted through
-            an account deletion request.
-        </p>
+                <section class="policy-section" id="id-10">
+                    <div class="section-heading">
+                        <span class="section-num">10</span>
+                        <h2>Kontak Pengembang</h2>
+                    </div>
+                    <p>
+                        Jika Anda memiliki pertanyaan, saran, atau permintaan
+                        terkait Kebijakan Privasi ini, silakan hubungi:
+                    </p>
+                    <div class="contact-box">
+                        <div>
+                            <span class="contact-field-label">Pengembang</span>
+                            <span class="contact-field-value">Danda Hudan Nugraha</span>
+                        </div>
+                        <div>
+                            <span class="contact-field-label">Aplikasi</span>
+                            <span class="contact-field-value">FinWise</span>
+                        </div>
+                        <div>
+                            <span class="contact-field-label">Email</span>
+                            <span class="contact-field-value">
+                                <a class="contact-link" href="mailto:thefinwiseapp@gmail.com">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                        <polyline points="22,6 12,13 2,6"/>
+                                    </svg>
+                                    thefinwiseapp@gmail.com
+                                </a>
+                            </span>
+                        </div>
+                    </div>
+                </section>
 
-        <h2>8. Children's Privacy</h2>
-        <p>
-            FinWise is not specifically designed for children.
-            The application does not provide collection of children's
-            personal information through the developer's server
-            as part of its core features.
-        </p>
-        <p>
-            If you have any privacy-related questions or concerns,
-            please contact the developer using the email address
-            provided below.
-        </p>
+            </div>
+        </article>
 
-        <h2>9. Changes to This Privacy Policy</h2>
-        <p>
-            This Privacy Policy may be updated from time to time
-            to reflect changes in application features,
-            implementation, or applicable requirements.
-        </p>
-        <p>
-            Any changes will be published on this Privacy Policy
-            page with an updated revision date.
-        </p>
+        <!-- ENGLISH VERSION -->
+        <article id="policy-en" class="policy-card policy-view hidden">
 
-        <h2>10. Developer Contact</h2>
-        <p>
-            If you have any questions, suggestions, or requests
-            regarding this Privacy Policy, please contact:
-        </p>
-        <p>
-            <strong>Developer:</strong> Danda Hudan Nugraha<br>
-            <strong>Application:</strong> FinWise<br>
-            <strong>Email:</strong>
-            <a href="mailto:thefinwiseapp@gmail.com">
-                thefinwiseapp@gmail.com
-            </a>
-        </p>
+            <div class="summary-strip" aria-label="Privacy summary">
+                <div class="summary-item">
+                    <div class="summary-label">Storage</div>
+                    <div class="summary-value">100% On-Device</div>
+                    <div class="summary-desc">Local Room/SQLite database with no cloud server.</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Tracking</div>
+                    <div class="summary-value">Zero Ads &amp; Analytics</div>
+                    <div class="summary-desc">No advertising or analytics SDKs included.</div>
+                </div>
+                <div class="summary-item">
+                    <div class="summary-label">Ownership</div>
+                    <div class="summary-value">Full User Control</div>
+                    <div class="summary-desc">Back up, export, or delete your data anytime.</div>
+                </div>
+            </div>
 
-    </article>
+            <div class="policy-body">
 
-</main>
+                <section class="policy-section" id="en-1">
+                    <div class="section-heading">
+                        <span class="section-num">01</span>
+                        <h2>Introduction</h2>
+                    </div>
+                    <p>
+                        Welcome to FinWise. FinWise is a personal finance management
+                        application designed to help users record transactions,
+                        manage budgets, track savings, and understand their
+                        personal financial situation.
+                    </p>
+                    <p>
+                        This Privacy Policy explains how information is handled
+                        when you use FinWise. We are committed to respecting
+                        user privacy and applying a local data storage approach
+                        on the user's device.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="en-2">
+                    <div class="section-heading">
+                        <span class="section-num">02</span>
+                        <h2>Information Handled by the Application</h2>
+                    </div>
+                    <p>
+                        FinWise may store and manage information that you
+                        directly enter into the application, including:
+                    </p>
+                    <ul>
+                        <li>Income and expense transaction records.</li>
+                        <li>Financial account information.</li>
+                        <li>Budgets and expense categories.</li>
+                        <li>Savings information and financial goals.</li>
+                        <li>Borrowing and lending records.</li>
+                        <li>Subscriptions and recurring payment information.</li>
+                        <li>Information about owned assets.</li>
+                        <li>Data used for financial reports and analysis.</li>
+                    </ul>
+                    <p>
+                        This information is used to provide the financial
+                        management features within the application.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="en-3">
+                    <div class="section-heading">
+                        <span class="section-num">03</span>
+                        <h2>Data Storage and Usage</h2>
+                    </div>
+                    <p>
+                        FinWise uses a local Room/SQLite database to store
+                        application data on your device.
+                    </p>
+                    <ul>
+                        <li>Financial data is stored locally on your device.</li>
+                        <li>The application's core features do not require a connection to an external server.</li>
+                        <li>FinWise does not provide account synchronization or cloud storage for its core features.</li>
+                        <li>Application widgets read data locally from your device.</li>
+                    </ul>
+                    <div class="notice">
+                        <span class="notice-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </span>
+                        <div class="notice-content">
+                            <strong>Local Privacy</strong>
+                            <p>
+                                Financial information entered into FinWise is not sent
+                                by FinWise to the developer's server to operate
+                                the application's core features.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="policy-section" id="en-4">
+                    <div class="section-heading">
+                        <span class="section-num">04</span>
+                        <h2>Data Collection and Sharing</h2>
+                    </div>
+                    <p>
+                        Based on the application's current implementation,
+                        FinWise does not use analytics SDKs or advertising SDKs.
+                    </p>
+                    <p>
+                        The developer does not collect or send users' financial
+                        information to a private server for analytics, marketing,
+                        or advertising purposes.
+                    </p>
+                    <p>
+                        FinWise does not sell, rent, or share users' financial
+                        information with third parties for marketing purposes.
+                    </p>
+                    <p>
+                        However, the Android operating system, Google Play,
+                        device services, or third-party applications you use
+                        may have their own data collection and processing policies.
+                        Such activities are outside FinWise's direct control.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="en-5">
+                    <div class="section-heading">
+                        <span class="section-num">05</span>
+                        <h2>Backup, Restore, and Data Export</h2>
+                    </div>
+                    <p>
+                        FinWise provides backup, restore, and data export
+                        features to help users manage and transfer their data.
+                    </p>
+                    <ul>
+                        <li>Backups are created as local files.</li>
+                        <li>Backup files are managed by the user.</li>
+                        <li>FinWise does not automatically upload backup files to the developer's cloud server.</li>
+                        <li>Users are responsible for the storage location and transfer of backup files.</li>
+                        <li>Exported files may be saved or shared using a method selected by the user.</li>
+                    </ul>
+                    <p>
+                        Backup and exported files may contain personal financial
+                        information. Please store these files securely and avoid
+                        sharing them with unauthorized parties.
+                    </p>
+                    <p>
+                        Backup and exported files stored outside the application's
+                        internal storage are not automatically deleted when the
+                        application is uninstalled or its data is cleared.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="en-6">
+                    <div class="section-heading">
+                        <span class="section-num">06</span>
+                        <h2>Data Security</h2>
+                    </div>
+                    <p>
+                        FinWise uses local Room/SQLite storage to manage
+                        application data. This approach helps limit the processing
+                        of financial information through external servers.
+                    </p>
+                    <p>
+                        However, no method of data storage or transmission
+                        can be guaranteed to be completely secure.
+                        Data security also depends on:
+                    </p>
+                    <ul>
+                        <li>The security of your device.</li>
+                        <li>Use of a device screen lock or authentication.</li>
+                        <li>The security of backup and exported files.</li>
+                        <li>Permissions granted to other applications.</li>
+                        <li>Your practices for protecting your device and personal information.</li>
+                    </ul>
+                    <p>
+                        Users are encouraged to secure their devices and avoid
+                        sharing files containing financial information with
+                        untrusted parties.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="en-7">
+                    <div class="section-heading">
+                        <span class="section-num">07</span>
+                        <h2>Data Retention and Deletion</h2>
+                    </div>
+                    <p>
+                        Application data is stored locally on your device
+                        for as long as it remains available and has not been
+                        deleted by you or the device system.
+                    </p>
+                    <p>
+                        You may delete data using the management features
+                        available in the application, where applicable,
+                        or through your Android device's application settings.
+                    </p>
+                    <p>
+                        Clearing application data or uninstalling FinWise
+                        may delete information stored in the application's
+                        internal storage. The outcome may depend on the
+                        device's storage mechanisms and Android backup settings.
+                    </p>
+                    <p>
+                        Backup and exported files previously saved in external
+                        locations are not automatically deleted. Users must
+                        delete those files separately if they are no longer needed.
+                    </p>
+                    <p>
+                        Since primary application data is stored locally,
+                        the developer does not maintain users' financial data
+                        on a private server that can be deleted through
+                        an account deletion request.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="en-8">
+                    <div class="section-heading">
+                        <span class="section-num">08</span>
+                        <h2>Children's Privacy</h2>
+                    </div>
+                    <p>
+                        FinWise is not specifically designed for children.
+                        The application does not provide collection of children's
+                        personal information through the developer's server
+                        as part of its core features.
+                    </p>
+                    <p>
+                        If you have any privacy-related questions or concerns,
+                        please contact the developer using the email address
+                        provided below.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="en-9">
+                    <div class="section-heading">
+                        <span class="section-num">09</span>
+                        <h2>Changes to This Privacy Policy</h2>
+                    </div>
+                    <p>
+                        This Privacy Policy may be updated from time to time
+                        to reflect changes in application features,
+                        implementation, or applicable requirements.
+                    </p>
+                    <p>
+                        Any changes will be published on this Privacy Policy
+                        page with an updated revision date.
+                    </p>
+                </section>
+
+                <section class="policy-section" id="en-10">
+                    <div class="section-heading">
+                        <span class="section-num">10</span>
+                        <h2>Developer Contact</h2>
+                    </div>
+                    <p>
+                        If you have any questions, suggestions, or requests
+                        regarding this Privacy Policy, please contact:
+                    </p>
+                    <div class="contact-box">
+                        <div>
+                            <span class="contact-field-label">Developer</span>
+                            <span class="contact-field-value">Hionz</span>
+                        </div>
+                        <div>
+                            <span class="contact-field-label">Application</span>
+                            <span class="contact-field-value">FinWise</span>
+                        </div>
+                        <div>
+                            <span class="contact-field-label">Email</span>
+                            <span class="contact-field-value">
+                                <a class="contact-link" href="mailto:thefinwiseapp@gmail.com">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                        <polyline points="22,6 12,13 2,6"/>
+                                    </svg>
+                                    thefinwiseapp@gmail.com
+                                </a>
+                            </span>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </article>
+
+    </main>
+</div>
 
 <footer>
-    <p id="footer-text">&copy; 2026 FinWise. Hak cipta dilindungi.</p>
+    <div class="footer-inner">
+        <span id="footer-text">&copy; 2026 FinWise. Hak cipta dilindungi.</span>
+        <a href="mailto:thefinwiseapp@gmail.com">thefinwiseapp@gmail.com</a>
+    </div>
 </footer>
 
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Kembali ke atas" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="18 15 12 9 6 15"/>
+    </svg>
+</button>
+
 <script>
+    const copy = {
+        id: {
+            title: 'Kebijakan Privasi — FinWise',
+            kicker: 'Dokumen Legal',
+            heroTitle: 'Kebijakan Privasi',
+            heroLead: 'Penjelasan transparan mengenai bagaimana FinWise menyimpan, mengelola, dan melindungi data keuangan pribadi Anda secara lokal di perangkat.',
+            effectiveLabel: 'Berlaku:',
+            effectiveDate: '29 Desember 2026',
+            updatedLabel: 'Diperbarui:',
+            updatedDate: '29 Desember 2026',
+            tocTitle: 'Daftar Isi',
+            footer: '© 2026 FinWise. Hak cipta dilindungi.',
+            backToTop: 'Kembali ke atas'
+        },
+        en: {
+            title: 'Privacy Policy — FinWise',
+            kicker: 'Legal Document',
+            heroTitle: 'Privacy Policy',
+            heroLead: 'A transparent overview of how FinWise stores, manages, and protects your personal financial data locally on your device.',
+            effectiveLabel: 'Effective:',
+            effectiveDate: 'December 29, 2026',
+            updatedLabel: 'Last Updated:',
+            updatedDate: 'December 29, 2026',
+            tocTitle: 'Contents',
+            footer: '© 2026 FinWise. All rights reserved.',
+            backToTop: 'Back to top'
+        }
+    };
+
+    let currentLang = 'id';
+
     function setLanguage(lang) {
         const isEn = lang === 'en';
+        currentLang = isEn ? 'en' : 'id';
+        const t = copy[currentLang];
 
         document.getElementById('policy-id').classList.toggle('hidden', isEn);
         document.getElementById('policy-en').classList.toggle('hidden', !isEn);
 
-        document.getElementById('id-button').classList.toggle('active', !isEn);
-        document.getElementById('en-button').classList.toggle('active', isEn);
+        document.getElementById('toc-id-desktop').classList.toggle('hidden', isEn);
+        document.getElementById('toc-en-desktop').classList.toggle('hidden', !isEn);
+        document.getElementById('toc-id-mobile').classList.toggle('hidden', isEn);
+        document.getElementById('toc-en-mobile').classList.toggle('hidden', !isEn);
 
-        document.getElementById('header-subtitle').textContent = isEn
-            ? 'Privacy Policy'
-            : 'Kebijakan Privasi';
+        const idBtn = document.getElementById('id-button');
+        const enBtn = document.getElementById('en-button');
+        idBtn.classList.toggle('active', !isEn);
+        enBtn.classList.toggle('active', isEn);
+        idBtn.setAttribute('aria-pressed', String(!isEn));
+        enBtn.setAttribute('aria-pressed', String(isEn));
 
-        document.getElementById('footer-text').textContent = isEn
-            ? '© 2026 FinWise. All rights reserved.'
-            : '© 2026 FinWise. Hak cipta dilindungi.';
+        document.title = t.title;
+        document.documentElement.lang = currentLang;
+        document.getElementById('hero-kicker').textContent = t.kicker;
+        document.getElementById('hero-title').textContent = t.heroTitle;
+        document.getElementById('hero-lead').textContent = t.heroLead;
+        document.getElementById('meta-effective-label').textContent = t.effectiveLabel;
+        document.getElementById('meta-effective-date').textContent = t.effectiveDate;
+        document.getElementById('meta-updated-label').textContent = t.updatedLabel;
+        document.getElementById('meta-updated-date').textContent = t.updatedDate;
+        document.getElementById('toc-title-desktop').textContent = t.tocTitle;
+        document.getElementById('toc-title-mobile').textContent = t.tocTitle;
+        document.getElementById('footer-text').textContent = t.footer;
+        document.getElementById('back-to-top').setAttribute('aria-label', t.backToTop);
 
-        document.documentElement.lang = isEn ? 'en' : 'id';
+        try {
+            localStorage.setItem('finwise-policy-lang', currentLang);
+        } catch (_) {}
+
+        updateScrollSpy();
     }
+
+    function updateProgressAndTopButton() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+
+        document.getElementById('progress-bar').style.width = progress + '%';
+        document.getElementById('back-to-top').classList.toggle('visible', scrollTop > 360);
+    }
+
+    function updateScrollSpy() {
+        const activePolicy = document.getElementById('policy-' + currentLang);
+        const sections = activePolicy.querySelectorAll('.policy-section');
+        const tocLinks = document.querySelectorAll('#toc-' + currentLang + '-desktop a');
+
+        let activeId = sections[0] ? sections[0].id : '';
+        const offset = 130;
+
+        sections.forEach((section) => {
+            const rect = section.getBoundingClientRect();
+            if (rect.top <= offset) {
+                activeId = section.id;
+            }
+        });
+
+        // If scrolled to the very bottom, highlight the last section
+        if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 24) {
+            activeId = sections[sections.length - 1].id;
+        }
+
+        tocLinks.forEach((link) => {
+            const isMatch = link.getAttribute('href') === '#' + activeId;
+            link.classList.toggle('active', isMatch);
+        });
+    }
+
+    // Close mobile TOC after tapping a section link
+    document.querySelectorAll('#toc-mobile a').forEach((link) => {
+        link.addEventListener('click', () => {
+            document.getElementById('toc-mobile').removeAttribute('open');
+        });
+    });
+
+    window.addEventListener('scroll', () => {
+        updateProgressAndTopButton();
+        updateScrollSpy();
+    }, { passive: true });
+
+    window.addEventListener('resize', updateProgressAndTopButton, { passive: true });
+
+    // Initialize language from ?lang=en|id or saved preference
+    (function initLanguage() {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get('lang');
+        let savedLang = null;
+
+        try {
+            savedLang = localStorage.getItem('finwise-policy-lang');
+        } catch (_) {}
+
+        if (urlLang === 'en' || urlLang === 'id') {
+            setLanguage(urlLang);
+        } else if (savedLang === 'en' || savedLang === 'id') {
+            setLanguage(savedLang);
+        } else {
+            setLanguage('id');
+        }
+
+        updateProgressAndTopButton();
+    })();
 </script>
 
 </body>
